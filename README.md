@@ -64,3 +64,27 @@ Altres comandes: `npm test -- --no-watch` i `npm run build`.
 
 - EAC1: completat (branca `ra1-setup`).
 - EAC2: completat (branca `ra2-components`).
+
+## Branca de l'EAC4
+
+`ra4-navegacio`: https://github.com/maclementegu/ioc-angular-my-library-magi-clemente/tree/ra4-navegacio
+
+## Estat de l'EAC4
+
+- Router amb navegació principal, ruta activa, fil d'Ariadna i ruta comodí.
+- Detall de llibre amb paràmetre (`/cataleg/:id`), pestanyes amb `?tab=` i filtres a la URL.
+- Autenticació simulada, guard i `returnUrl` (`/gestio`). Credencials: `admin` / `angular2026`.
+- Lazy loading, precàrrega, `OnPush`, llista virtualitzada amb CDK i `@defer`.
+
+## Mapa de rutes
+
+Vegeu `docs/navegacio.md`. Resum: `/cataleg`, `/cataleg/:id`, `/gestio` (protegida), `/sobre`, `/login` i `**`.
+
+## Comandes
+
+```
+npm install
+npm run api
+ng serve
+ng build
+```
