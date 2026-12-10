@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Llibre } from '../../models/llibre.model';
 import { EtiquetaLlibreComponent } from '../etiqueta-llibre/etiqueta-llibre.component';
+ChangeDetectionStrategy.OnPush
 
 @Component({
   selector: 'app-targeta-llibre',

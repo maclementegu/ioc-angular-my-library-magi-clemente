@@ -28,22 +28,26 @@
     }
   </section>
 
-  <aside class="detall" aria-label="Detall del llibre" aria-live="polite">
-    @if (llibreSeleccionat) {
-      <h2>{{ llibreSeleccionat.titol }}</h2>
-      <p class="autor">{{ llibreSeleccionat.autor }} · {{ llibreSeleccionat.categoria }}</p>
-      <p>{{ llibreSeleccionat.descripcio }}</p>
-      <dl>
-        <dt>Afegit al catàleg</dt>
-        <dd>{{ llibreSeleccionat.dataAfegida | date: 'dd/MM/yyyy' }}</dd>
-        <dt>Valoració</dt>
-        <dd>{{ llibreSeleccionat.valoracio }}/5</dd>
-      </dl>
-      <button type="button" (click)="onObreDetall()">Obre la fitxa completa</button>
-      <button type="button" (click)="onTancarDetall()">Tanca el detall</button>
-    } @else {
-      <h2>Detall</h2>
-      <p>Selecciona un llibre per veure'n el detall.</p>
+    <aside class="detall" aria-label="Detall del llibre" aria-live="polite">
+    @defer (on idle) {
+      @if (llibreSeleccionat) {
+        <h2>{{ llibreSeleccionat.titol }}</h2>
+        <p class="autor">{{ llibreSeleccionat.autor }} · {{ llibreSeleccionat.categoria }}</p>
+        <p>{{ llibreSeleccionat.descripcio }}</p>
+        <dl>
+          <dt>Afegit al catàleg</dt>
+          <dd>{{ llibreSeleccionat.dataAfegida | date: 'dd/MM/yyyy' }}</dd>
+          <dt>Valoració</dt>
+          <dd>{{ llibreSeleccionat.valoracio }}/5</dd>
+        </dl>
+        <button type="button" (click)="onObreDetall()">Obre la fitxa completa</button>
+        <button type="button" (click)="onTancarDetall()">Tanca el detall</button>
+      } @else {
+        <h2>Detall</h2>
+        <p>Selecciona un llibre per veure'n el detall.</p>
+      }
+    } @placeholder {
+      <p>Carregant el panell de detall...</p>
     }
   </aside>
 </div>

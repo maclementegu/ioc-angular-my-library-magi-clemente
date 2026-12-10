@@ -1,5 +1,9 @@
-.llista {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+.viewport {
+  height: 480px;
+}
+
+.fila {
+  box-sizing: border-box;
+  height: 240px;
+  padding-bottom: 1rem;
 }

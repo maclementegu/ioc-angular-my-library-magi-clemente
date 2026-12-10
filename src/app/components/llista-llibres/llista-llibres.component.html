@@ -1,9 +1,11 @@
 <section class="llista" aria-label="Llistat de llibres">
-  @for (llibre of llibres; track llibre.id) {
-    <app-targeta-llibre
-      [llibre]="llibre"
-      [seleccionada]="llibre.id === llibreSeleccionatId"
-      (selecciona)="onSelecciona($event)"
-    />
-  }
+  <cdk-virtual-scroll-viewport itemSize="240" class="viewport">
+    <div class="fila" *cdkVirtualFor="let llibre of llibres; trackBy: seguiment">
+      <app-targeta-llibre
+        [llibre]="llibre"
+        [seleccionada]="llibre.id === llibreSeleccionatId"
+        (selecciona)="onSelecciona($event)"
+      />
+    </div>
+  </cdk-virtual-scroll-viewport>
 </section>
