@@ -1,0 +1,14 @@
+.fil-ariadna ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fil-ariadna li + li::before {
+  content: '›';
+  margin-right: 0.5rem;
+  color: #53606a;
+}

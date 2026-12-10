@@ -1,0 +1,48 @@
+<div class="disposicio">
+  <section class="principal" aria-label="Catàleg de llibres">
+    <app-barra-filtres (filtresCanviats)="onFiltresCanviats($event)" />
+
+    @let estat = llibreService.estat();
+
+    @if (estat.fase === 'carregant') {
+      <p class="estat-carrega" role="status">Carregant llibres...</p>
+    } @else if (estat.fase === 'error') {
+      <div class="estat-error" role="alert">
+        <h2>Error en carregar els llibres</h2>
+        <p>{{ estat.error }}</p>
+        <button type="button" (click)="onReintentar()">Reintentar</button>
+      </div>
+    } @else {
+      <p class="comptador" aria-live="polite">Mostrant {{ estat.llibres.length }} llibres</p>
+      @if (estat.llibres.length > 0) {
+        <app-llista-llibres
+          [llibres]="estat.llibres"
+          [llibreSeleccionatId]="llibreSeleccionat?.id ?? null"
+          (selecciona)="onSelecciona($event)"
+        />
+      } @else {
+        <p class="sense-resultats" role="status">
+          No s'ha trobat cap llibre amb aquests filtres. Prova amb un altre text o categoria.
+        </p>
+      }
+    }
+  </section>
+
+  <aside class="detall" aria-label="Detall del llibre" aria-live="polite">
+    @if (llibreSeleccionat) {
+      <h2>{{ llibreSeleccionat.titol }}</h2>
+      <p class="autor">{{ llibreSeleccionat.autor }} · {{ llibreSeleccionat.categoria }}</p>
+      <p>{{ llibreSeleccionat.descripcio }}</p>
+      <dl>
+        <dt>Afegit al catàleg</dt>
+        <dd>{{ llibreSeleccionat.dataAfegida | date: 'dd/MM/yyyy' }}</dd>
+        <dt>Valoració</dt>
+        <dd>{{ llibreSeleccionat.valoracio }}/5</dd>
+      </dl>
+      <button type="button" (click)="onTancarDetall()">Tanca el detall</button>
+    } @else {
+      <h2>Detall</h2>
+      <p>Selecciona un llibre per veure'n el detall.</p>
+    }
+  </aside>
+</div>

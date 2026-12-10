@@ -1,0 +1,14 @@
+<nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+  <ol>
+    <li><a routerLink="/cataleg">Inici</a></li>
+    @for (miga of migues(); track miga.url; let ultima = $last) {
+      <li>
+        @if (ultima) {
+          <span aria-current="page">{{ miga.titol }}</span>
+        } @else {
+          <a [routerLink]="miga.url">{{ miga.titol }}</a>
+        }
+      </li>
+    }
+  </ol>
+</nav>
