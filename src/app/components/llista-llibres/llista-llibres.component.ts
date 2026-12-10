@@ -10,7 +10,7 @@ import { TargetaLlibreComponent } from '../targeta-llibre/targeta-llibre.compone
 })
 export class LlistaLlibresComponent {
   @Input({ required: true }) llibres!: Llibre[];
-  @Input() llibreSeleccionatId: number | null = null;
+  @Input() llibreSeleccionatId: string | null = null;
   @Output() selecciona = new EventEmitter<Llibre>();
 
   onSelecciona(llibre: Llibre): void {

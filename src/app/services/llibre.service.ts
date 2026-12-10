@@ -56,10 +56,8 @@ export class LlibreService {
     return this.obtenirLlibres({ text: terme, categoria: '' }).pipe(map((llibres) => llibres.length));
   }
 
-  crearLlibre(nou: NouLlibre): Observable<Llibre> {
-    return this.http.get<LlibreApi[]>(this.urlLlibres).pipe(
-      map((llista) => Math.max(0, ...llista.map((l) => Number(l.id) || 0)) + 1),
-      switchMap((id) => this.http.post<LlibreApi>(this.urlLlibres, this.prepararLlibreApi(id, nou))),
+    crearLlibre(nou: NouLlibre): Observable<Llibre> {
+    return this.http.post<LlibreApi>(this.urlLlibres, this.prepararLlibreApi(nou)).pipe(
       map(adaptarLlibreApi),
       tap(() => this.reintentar()),
     );
@@ -82,9 +80,8 @@ export class LlibreService {
     });
   }
 
-  private prepararLlibreApi(id: number, nou: NouLlibre): LlibreApi {
+    private prepararLlibreApi(nou: NouLlibre): Omit<LlibreApi, 'id'> {
     return {
-      id: String(id),
       titol: nou.titol,
       autor: nou.autor,
       descripcio: nou.descripcio,

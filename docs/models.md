@@ -12,7 +12,7 @@
 
 | Camp API (`LlibreApi`) | Camp intern (`Llibre`) | Transformació |
 |---|---|---|
-| `id` (string) | `id` (number) | `Number(api.id)` |
+| `id` (string) | `id` (string) | `String(api.id)` |
 | `titol` | `titol` | `trim()`; si falta, text buit |
 | `autor` | `autor` | `trim()`; si falta, text buit |
 | `descripcio` | `descripcio` | `trim()`; si queda buida, "Sense descripció" |

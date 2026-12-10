@@ -7,7 +7,7 @@ export type CategoriaLlibre =
   | 'Ciència';
 
 export interface Llibre {
-  id: number;
+  id: string;
   titol: string;
   autor: string;
   descripcio: string;

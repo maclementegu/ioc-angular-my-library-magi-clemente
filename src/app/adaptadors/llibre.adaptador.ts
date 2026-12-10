@@ -17,7 +17,7 @@ function numeroSegur(valor: string | number): number {
 
 export function adaptarLlibreApi(api: LlibreApi): Llibre {
   return {
-    id: Number(api.id),
+    id: String(api.id),
     titol: (api.titol ?? '').trim(),
     autor: (api.autor ?? '').trim(),
     descripcio: (api.descripcio ?? '').trim() || 'Sense descripció',
