@@ -62,7 +62,9 @@ export class LlibreService {
       tap(() => this.reintentar()),
     );
   }
-
+  obtenirLlibre(id: string): Observable<Llibre> {
+    return this.http.get<LlibreApi>(`${this.urlLlibres}/${id}`).pipe(map(adaptarLlibreApi));
+  }
   private obtenirLlibres(criteris: FiltresLlibre): Observable<Llibre[]> {
     return this.http.get<LlibreApi[]>(this.urlLlibres).pipe(
       map(adaptarLlibresApi),

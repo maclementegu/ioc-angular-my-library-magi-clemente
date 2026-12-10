@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { autenticatGuard } from './guards/autenticat.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'cataleg', pathMatch: 'full' },
@@ -24,6 +25,7 @@ export const routes: Routes = [
   {
     path: 'gestio',
     data: { titol: 'Gestió' },
+    canActivate: [autenticatGuard],
     loadChildren: () => import('./pages/gestio-page/gestio.routes').then((m) => m.GESTIO_ROUTES),
   },
   {

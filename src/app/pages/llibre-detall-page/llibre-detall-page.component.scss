@@ -1,0 +1,34 @@
+.autor {
+  color: #53606a;
+}
+
+.pestanyes {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  border-bottom: 2px solid #d7dee4;
+}
+
+.pestanyes a {
+  padding: 0.4rem 0.9rem;
+  color: #111;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.pestanyes a.activa {
+  font-weight: 700;
+  border-bottom-color: #245bff;
+}
+
+.estat-carrega {
+  padding: 0.75rem 1rem;
+  background: #eef3ff;
+  border: 1px solid #245bff;
+}
+
+.estat-error {
+  padding: 0.75rem 1rem;
+  background: #fff2ef;
+  border: 2px solid #8a1f11;
+}

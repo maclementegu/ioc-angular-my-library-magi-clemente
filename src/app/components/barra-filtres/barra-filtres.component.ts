@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoriaLlibre, FiltresLlibre } from '../../models/llibre.model';
 import { HistorialCerquesService } from '../../services/historial-cerques.service';
@@ -11,7 +11,7 @@ import { termeAmbResultatsValidator } from '../../validadors/terme-amb-resultats
   templateUrl: './barra-filtres.component.html',
   styleUrl: './barra-filtres.component.scss',
 })
-export class BarraFiltresComponent {
+export class BarraFiltresComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly llibreService = inject(LlibreService);
   protected readonly historialService = inject(HistorialCerquesService);
@@ -33,7 +33,12 @@ export class BarraFiltresComponent {
     categoria: this.fb.nonNullable.control<CategoriaLlibre | ''>(''),
   });
 
+    @Input() filtresInicials: FiltresLlibre = { text: '', categoria: '' };
   @Output() filtresCanviats = new EventEmitter<FiltresLlibre>();
+
+  ngOnInit(): void {
+    this.formulari.patchValue(this.filtresInicials);
+  }
 
   get textControl() {
     return this.formulari.controls.text;

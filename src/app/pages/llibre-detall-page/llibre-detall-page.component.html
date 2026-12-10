@@ -1,0 +1,54 @@
+<section>
+  <p>
+    <button type="button" (click)="onTornar()">← Tornar al catàleg</button>
+  </p>
+
+  @let e = estat();
+
+  @if (e.fase === 'carregant') {
+    <p class="estat-carrega" role="status">Carregant llibre...</p>
+  } @else if (e.fase === 'error' || !e.llibre) {
+    <div class="estat-error" role="alert">
+      <h2>Llibre no trobat</h2>
+      <p>
+        No s'ha pogut carregar aquest llibre. Pot ser que no existeixi o que l'API no estigui en
+        marxa.
+      </p>
+    </div>
+  } @else {
+    <h2>{{ e.llibre.titol }}</h2>
+    <p class="autor">{{ e.llibre.autor }}</p>
+
+    <nav class="pestanyes" aria-label="Seccions del llibre">
+      <a
+        [routerLink]="[]"
+        [queryParams]="{ tab: 'resum' }"
+        queryParamsHandling="merge"
+        [class.activa]="pestanya() === 'resum'"
+        [attr.aria-current]="pestanya() === 'resum' ? 'page' : null"
+        >Resum</a
+      >
+      <a
+        [routerLink]="[]"
+        [queryParams]="{ tab: 'dades' }"
+        queryParamsHandling="merge"
+        [class.activa]="pestanya() === 'dades'"
+        [attr.aria-current]="pestanya() === 'dades' ? 'page' : null"
+        >Dades</a
+      >
+    </nav>
+
+    @if (pestanya() === 'resum') {
+      <p>{{ e.llibre.descripcio }}</p>
+    } @else {
+      <dl>
+        <dt>Categoria</dt>
+        <dd>{{ e.llibre.categoria }}</dd>
+        <dt>Afegit al catàleg</dt>
+        <dd>{{ e.llibre.dataAfegida | date: 'dd/MM/yyyy' }}</dd>
+        <dt>Valoració</dt>
+        <dd>{{ e.llibre.valoracio }}/5</dd>
+      </dl>
+    }
+  }
+</section>

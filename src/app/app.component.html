@@ -9,6 +9,9 @@
       <a routerLink="/gestio" routerLinkActive="activa" ariaCurrentWhenActive="page">Gestió</a>
       <a routerLink="/sobre" routerLinkActive="activa" ariaCurrentWhenActive="page">Sobre</a>
       <a routerLink="/login" routerLinkActive="activa" ariaCurrentWhenActive="page">Accés</a>
+            @if (auth.estaAutenticat()) {
+        <button type="button" (click)="onTancarSessio()">Tanca la sessió</button>
+      }
     </nav>
     <app-fil-ariadna />
   </header>

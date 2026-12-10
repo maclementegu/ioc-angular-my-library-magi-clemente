@@ -1,0 +1,29 @@
+<section>
+  <h2>Accés a la gestió</h2>
+  <p>Per entrar a la zona de gestió cal iniciar sessió.</p>
+
+  <form class="login" [formGroup]="formulari" (ngSubmit)="onEnviar()" aria-label="Inici de sessió">
+    <div class="camp">
+      <label for="usuari">Usuari</label>
+      <input id="usuari" type="text" formControlName="usuari" autocomplete="username" />
+    </div>
+    <div class="camp">
+      <label for="contrasenya">Contrasenya</label>
+      <input
+        id="contrasenya"
+        type="password"
+        formControlName="contrasenya"
+        autocomplete="current-password"
+      />
+    </div>
+
+    @if (formulari.touched && formulari.invalid) {
+      <p class="error" role="alert">Cal omplir l'usuari i la contrasenya.</p>
+    }
+    @if (errorAcces()) {
+      <p class="error" role="alert">{{ errorAcces() }}</p>
+    }
+
+    <button type="submit">Entrar</button>
+  </form>
+</section>
